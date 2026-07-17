@@ -11,13 +11,14 @@ enum class ZLimbSkinType
 {
 	SkinType_Null,          // SkinLimb segment = NULL
 	SkinType_Animated = 4,  // SkinLimb segment = SkinAnimatedLimbData*
+	SkinType_Skinned = 5,   // SkinLimb segment = NULL
 	SkinType_Normal = 11,   // SkinLimb segment = Gfx*
 };
 
-class SkinVertex : public ZResource
+class ZSkinVertex : public ZResource
 {
 public:
-	SkinVertex(ZFile* nParent);
+	ZSkinVertex(ZFile* nParent);
 
 	void ParseRawData() override;
 
@@ -38,10 +39,10 @@ public:
 	uint8_t alpha;
 };
 
-class SkinTransformation : public ZResource
+class ZSkinTransformation : public ZResource
 {
 public:
-	SkinTransformation(ZFile* nParent);
+	ZSkinTransformation(ZFile* nParent);
 
 	void ParseRawData() override;
 
@@ -60,10 +61,10 @@ public:
 	uint8_t scale;
 };
 
-class SkinLimbModif : public ZResource
+class ZSkinLimbModif : public ZResource
 {
 public:
-	SkinLimbModif(ZFile* nParent);
+	ZSkinLimbModif(ZFile* nParent);
 
 	void ParseRawData() override;
 	void DeclareReferences(const std::string& prefix) override;
@@ -81,14 +82,14 @@ public:
 	segptr_t skinVertices;			// SkinVertex*
 	segptr_t limbTransformations;	// SkinTransformation*
 
-	std::vector<SkinVertex> skinVertices_arr;
-	std::vector<SkinTransformation> limbTransformations_arr;
+	std::vector<ZSkinVertex> skinVertices_arr;
+	std::vector<ZSkinTransformation> limbTransformations_arr;
 };
 
-class SkinAnimatedLimbData : public ZResource
+class ZSkinAnimatedLimbData : public ZResource
 {
 public:
-	SkinAnimatedLimbData(ZFile* nParent);
+	ZSkinAnimatedLimbData(ZFile* nParent);
 
 	void ParseRawData() override;
 	void DeclareReferences(const std::string& prefix) override;
@@ -106,6 +107,6 @@ public:
 	segptr_t limbModifications;  // SkinLimbModif*
 	segptr_t dlist;              // Gfx*
 
-	std::vector<SkinLimbModif> limbModifications_arr;
+	std::vector<ZSkinLimbModif> limbModifications_arr;
 	// ZDisplayList* unk_8_dlist = nullptr;
 };

@@ -6,13 +6,18 @@
 #include "ZDisplayList.h"
 #include "ZFile.h"
 
+REGISTER_ZFILENODE(SkinVertex, ZSkinVertex);
+REGISTER_ZFILENODE(SkinTransformation, ZSkinTransformation);
+REGISTER_ZFILENODE(SkinLimbModif, ZSkinLimbModif);
+REGISTER_ZFILENODE(SkinAnimatedLimbData, ZSkinAnimatedLimbData);
+
 /* SkinVertex */
 
-SkinVertex::SkinVertex(ZFile* nParent) : ZResource(nParent)
+ZSkinVertex::ZSkinVertex(ZFile* nParent) : ZResource(nParent)
 {
 }
 
-void SkinVertex::ParseRawData()
+void ZSkinVertex::ParseRawData()
 {
 	const auto& rawData = parent->GetRawData();
 
@@ -25,35 +30,35 @@ void SkinVertex::ParseRawData()
 	alpha = BitConverter::ToUInt8BE(rawData, rawDataIndex + 0x09);
 }
 
-std::string SkinVertex::GetBodySourceCode() const
+std::string ZSkinVertex::GetBodySourceCode() const
 {
 	return StringHelper::Sprintf("0x%02X, %i, %i, %i, %i, %i, 0x%02X", index, s, t, normX, normY,
 	                             normZ, alpha);
 }
 
-std::string SkinVertex::GetSourceTypeName() const
+std::string ZSkinVertex::GetSourceTypeName() const
 {
 	return "SkinVertex";
 }
 
-ZResourceType SkinVertex::GetResourceType() const
+ZResourceType ZSkinVertex::GetResourceType() const
 {
 	// TODO
-	return ZResourceType::Error;
+	return ZResourceType::SkinVertex;
 }
 
-size_t SkinVertex::GetRawDataSize() const
+size_t ZSkinVertex::GetRawDataSize() const
 {
 	return 0x0A;
 }
 
 /* SkinTransformation */
 
-SkinTransformation::SkinTransformation(ZFile* nParent) : ZResource(nParent)
+ZSkinTransformation::ZSkinTransformation(ZFile* nParent) : ZResource(nParent)
 {
 }
 
-void SkinTransformation::ParseRawData()
+void ZSkinTransformation::ParseRawData()
 {
 	const auto& rawData = parent->GetRawData();
 
@@ -64,34 +69,34 @@ void SkinTransformation::ParseRawData()
 	scale = BitConverter::ToUInt8BE(rawData, rawDataIndex + 0x08);
 }
 
-std::string SkinTransformation::GetBodySourceCode() const
+std::string ZSkinTransformation::GetBodySourceCode() const
 {
 	return StringHelper::Sprintf("0x%02X, %i, %i, %i, 0x%02X", limbIndex, x, y, z, scale);
 }
 
-std::string SkinTransformation::GetSourceTypeName() const
+std::string ZSkinTransformation::GetSourceTypeName() const
 {
 	return "SkinTransformation";
 }
 
-ZResourceType SkinTransformation::GetResourceType() const
+ZResourceType ZSkinTransformation::GetResourceType() const
 {
 	// TODO
-	return ZResourceType::Error;
+	return ZResourceType::SkinTransformation;
 }
 
-size_t SkinTransformation::GetRawDataSize() const
+size_t ZSkinTransformation::GetRawDataSize() const
 {
 	return 0x0A;
 }
 
 /* SkinLimbModif */
 
-SkinLimbModif::SkinLimbModif(ZFile* nParent) : ZResource(nParent)
+ZSkinLimbModif::ZSkinLimbModif(ZFile* nParent) : ZResource(nParent)
 {
 }
 
-void SkinLimbModif::ParseRawData()
+void ZSkinLimbModif::ParseRawData()
 {
 	const auto& rawData = parent->GetRawData();
 
@@ -108,7 +113,7 @@ void SkinLimbModif::ParseRawData()
 		skinVertices_arr.reserve(vtxCount);
 		for (size_t i = 0; i < vtxCount; i++)
 		{
-			SkinVertex skinVertices_data(parent);
+			ZSkinVertex skinVertices_data(parent);
 			skinVertices_data.ExtractFromFile(unk_8_Offset);
 			skinVertices_arr.push_back(skinVertices_data);
 
@@ -123,7 +128,7 @@ void SkinLimbModif::ParseRawData()
 		limbTransformations_arr.reserve(transformCount);
 		for (size_t i = 0; i < transformCount; i++)
 		{
-			SkinTransformation limbTransformations_data(parent);
+			ZSkinTransformation limbTransformations_data(parent);
 			limbTransformations_data.ExtractFromFile(unk_C_Offset);
 			limbTransformations_arr.push_back(limbTransformations_data);
 
@@ -132,7 +137,7 @@ void SkinLimbModif::ParseRawData()
 	}
 }
 
-void SkinLimbModif::DeclareReferences(const std::string& prefix)
+void ZSkinLimbModif::DeclareReferences(const std::string& prefix)
 {
 	std::string varPrefix = prefix;
 	if (name != "")
@@ -199,7 +204,7 @@ void SkinLimbModif::DeclareReferences(const std::string& prefix)
 	}
 }
 
-std::string SkinLimbModif::GetBodySourceCode() const
+std::string ZSkinLimbModif::GetBodySourceCode() const
 {
 	std::string skinVertices_Str;
 	std::string unk_C_Str;
@@ -215,29 +220,29 @@ std::string SkinLimbModif::GetBodySourceCode() const
 	return entryStr;
 }
 
-std::string SkinLimbModif::GetSourceTypeName() const
+std::string ZSkinLimbModif::GetSourceTypeName() const
 {
 	return "SkinLimbModif";
 }
 
-ZResourceType SkinLimbModif::GetResourceType() const
+ZResourceType ZSkinLimbModif::GetResourceType() const
 {
 	// TODO
-	return ZResourceType::Error;
+	return ZResourceType::SkinLimbModif;
 }
 
-size_t SkinLimbModif::GetRawDataSize() const
+size_t ZSkinLimbModif::GetRawDataSize() const
 {
 	return 0x10;
 }
 
 /* SkinAnimatedLimbData */
 
-SkinAnimatedLimbData::SkinAnimatedLimbData(ZFile* nParent) : ZResource(nParent)
+ZSkinAnimatedLimbData::ZSkinAnimatedLimbData(ZFile* nParent) : ZResource(nParent)
 {
 }
 
-void SkinAnimatedLimbData::ParseRawData()
+void ZSkinAnimatedLimbData::ParseRawData()
 {
 	const auto& rawData = parent->GetRawData();
 
@@ -253,7 +258,7 @@ void SkinAnimatedLimbData::ParseRawData()
 		limbModifications_arr.reserve(limbModifCount);
 		for (size_t i = 0; i < limbModifCount; i++)
 		{
-			SkinLimbModif limbModifications_data(parent);
+			ZSkinLimbModif limbModifications_data(parent);
 			limbModifications_data.ExtractFromFile(limbModifications_Offset);
 			limbModifications_arr.push_back(limbModifications_data);
 
@@ -262,7 +267,7 @@ void SkinAnimatedLimbData::ParseRawData()
 	}
 }
 
-void SkinAnimatedLimbData::DeclareReferences(const std::string& prefix)
+void ZSkinAnimatedLimbData::DeclareReferences(const std::string& prefix)
 {
 	std::string varPrefix = prefix;
 	if (name != "")
@@ -320,7 +325,7 @@ void SkinAnimatedLimbData::DeclareReferences(const std::string& prefix)
 	}
 }
 
-std::string SkinAnimatedLimbData::GetBodySourceCode() const
+std::string ZSkinAnimatedLimbData::GetBodySourceCode() const
 {
 	std::string limbModifications_Str;
 	std::string dlist_Str;
@@ -337,18 +342,18 @@ std::string SkinAnimatedLimbData::GetBodySourceCode() const
 	return entryStr;
 }
 
-std::string SkinAnimatedLimbData::GetSourceTypeName() const
+std::string ZSkinAnimatedLimbData::GetSourceTypeName() const
 {
 	return "SkinAnimatedLimbData";
 }
 
-ZResourceType SkinAnimatedLimbData::GetResourceType() const
+ZResourceType ZSkinAnimatedLimbData::GetResourceType() const
 {
 	// TODO
-	return ZResourceType::Error;
+	return ZResourceType::SkinAnimatedLimbData;
 }
 
-size_t SkinAnimatedLimbData::GetRawDataSize() const
+size_t ZSkinAnimatedLimbData::GetRawDataSize() const
 {
 	return 0x0C;
 }

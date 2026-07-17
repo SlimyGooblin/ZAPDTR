@@ -63,6 +63,10 @@ enum class ZResourceType
 	KeyFrameStandardLimb,
 	KeyFrameSkel,
 	KeyFrameAnimation,
+	SkinVertex,
+	SkinTransformation,
+	SkinLimbModif,
+	SkinAnimatedLimbData,
 };
 
 class ResourceAttribute
